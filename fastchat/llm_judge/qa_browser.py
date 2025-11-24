@@ -353,8 +353,13 @@ block_css = """
 
 
 def load_demo():
-    dropdown_update = gr.Dropdown.update(value=list(category_selector_map.keys())[0])
-    return dropdown_update, dropdown_update
+    default_value = list(category_selector_map.keys())[0]
+    if hasattr(gr, "update"):
+        update_obj = gr.update(value=default_value)
+    else:
+        update_obj = gr.Dropdown.update(value=default_value)
+    return update_obj, update_obj
+
 
 
 def build_demo():
